@@ -21,6 +21,10 @@ The 3.0x buffer meets the 97% overall fill target in the final 112 days. Compare
 
 The cost includes lost margin, ordering and holding. It excludes the normal purchase cost of units sold.
 
+## Power BI dashboard
+
+[![Power BI: how larger inventory buffers change unfilled demand, policy cost and holding cost](screenshots/Inventory_Planning.png)](screenshots/Inventory_Planning.png?raw=true)
+
 ## Explore
 
 ![Retail supply chain and inventory optimisation dashboard](Preview.png)

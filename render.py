@@ -165,6 +165,10 @@ def render(root):
 
 {v['note']}
 
+## Power BI dashboard
+
+[![Power BI: how larger inventory buffers change unfilled demand, policy cost and holding cost](screenshots/Inventory_Planning.png)](screenshots/Inventory_Planning.png?raw=true)
+
 ## Explore
 
 ![{TITLES[i]} dashboard](Preview.png)
