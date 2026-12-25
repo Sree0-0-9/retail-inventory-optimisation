@@ -165,9 +165,17 @@ def render(root):
 
 {v['note']}
 
+**[Forecasting extension](forecast/README.md)**: Compare three daily demand forecasts, test their effect on lost sales and inventory cost, and repeat the test under supplier delays.
+
 ## Power BI dashboard
 
 [![Power BI: how larger inventory buffers change unfilled demand, policy cost and holding cost](screenshots/Inventory_Planning.png)](screenshots/Inventory_Planning.png?raw=true)
+
+## Demand forecasting
+
+In the simulation, repeating last week's demand cost least with reliable deliveries. Weekday regression had the lowest forecast error and cost least when deliveries were delayed. [Review the backtest](forecast/README.md) or [open the forecast report](forecast/PowerBI/Demand_Forecast.pbix).
+
+![Power BI: forecast accuracy and inventory costs with standard and delayed deliveries](forecast/screenshots/Demand_Forecast.png)
 
 ## Explore
 

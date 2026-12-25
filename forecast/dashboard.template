@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-NZ"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demand forecasts and inventory cost | Sreenath Suman</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f5fb;--sub:#acbdd3;--border:#2b3c57;--paper:#0d192bee;--a:#f2c082;--b:#f5c182;--pink:#f49c98;--mint:#72ddc9;--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 84% 10%,#182f50,transparent 52%),#070f1f;font:15px/1.5 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}body:before{position:absolute;content:'';inset:0 0 auto;height:320px;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 28px 22px,#adccff88,transparent),radial-gradient(1px 1px at 88px 67px,#ffebc190,transparent);background-size:131px 91px,179px 119px;mask-image:linear-gradient(to left,#000,transparent)}
+main{max-width:1256px;padding:0 36px 24px;margin:auto;position:relative}header,.flex,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:21px 0;border-bottom:1px solid var(--border)}header b{display:flex;align-items:center;gap:12px;font-size:16px}small,.kicker,footer{font:12px/1.35 var(--mono);color:var(--sub);letter-spacing:1.1px;text-transform:uppercase}.kicker{color:var(--a)}h1{font:normal clamp(34px,4.1vw,59px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:12px 0 10px}h2{font-size:18px;letter-spacing:-.3px;margin:0}p{margin:0;color:var(--sub)}.intro{padding:29px 0 23px}.intro p{max-width:750px;font-size:16px}.control{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:18px}button,select,input{color:var(--sub);background:transparent;font:600 14px 'Segoe UI',sans-serif;cursor:pointer;border:1px solid var(--border);border-radius:6px;padding:8px 15px}button:hover,button[aria-pressed=true],a{color:var(--a)}button:hover{border-color:var(--a)}button[aria-pressed=true]{background:color-mix(in srgb,var(--a) 11%,#101e36);border-color:var(--a)}select,input{background:#0a1629;color:var(--ink);max-width:100%;padding:7px 11px}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--b)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0 19px;border-block:1px solid #43516c}.metrics div{padding:0 24px;border-left:1px solid var(--border)}.metrics div:first-child{padding-left:0;border:0}.metrics span{display:block;font-size:14px;color:var(--sub)}.metrics b{display:block;font-size:clamp(27px,3vw,39px);font-weight:550;line-height:1.3;letter-spacing:-1.5px}.metrics div:first-child b{color:var(--a)}.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin:20px 0 16px}.panel,details{background:var(--paper);border:1px solid var(--border);padding:20px 23px;border-radius:12px;min-width:0}.panel p,.note,details{font-size:14px}h2+p,.flex+p{margin-top:6px}
+.insight{border-left:2px solid var(--a);background:#142440;padding:14px 20px;color:#dce5f4;margin:16px 0;font-size:15px}.insight strong{color:var(--a)}.scroller{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap;margin-top:10px}th,td{border-bottom:1px solid #243551;padding:10px 9px}th{color:var(--sub);font-size:12px;font-weight:500}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}tr:last-child td{border:0}tr.sel,.key{color:var(--a)}tr:hover td{background:#192943}td button{border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#607597}footer{padding:24px 0 0;font-size:11px}summary{cursor:pointer;color:var(--ink);font-weight:600}details{margin-top:16px}details p{margin-top:10px;max-width:90ch}svg{display:block;max-width:100%;height:auto}.gold{color:var(--b)}.rose{color:var(--pink)}.green{color:var(--mint)}.rail{display:flex;height:12px;background:#23334a;border-radius:3px;overflow:hidden}.rail i{display:block}.tag{font-size:13px;color:var(--sub)}.muted{color:var(--sub)}.bottom{margin-top:16px}.slice{padding:14px 0;border-bottom:1px solid var(--border)}.slice:last-child{border:0}.slice p{margin-top:5px}.big{font-size:23px;font-weight:550}.num{font-family:var(--mono);font-size:12px}.plot{margin:15px auto}.plot text{fill:var(--sub);font-family:'Segoe UI',sans-serif}.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.filters label{font-size:13px;color:var(--sub)}
+@media(prefers-reduced-motion:no-preference){.plot,.rail i{animation:arrive .42s ease-out}@keyframes arrive{from{opacity:.2;transform:translateY(4px)}}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}main{padding:0 22px 25px}.metrics div{padding:0 12px}.panel{padding:17px}.metrics span{font-size:13px}}
+@media(max-width:620px){main{padding:0 13px 20px}header small{font-size:10px}header{padding:14px 0}.metrics{grid-template-columns:repeat(2,1fr);gap:15px 0}.metrics div:nth-child(odd){padding-left:0;border:0}.panel{padding:15px}.metrics b{font-size:26px}.intro{padding:22px 0 18px}.intro p{font-size:15px}.control button{padding:7px 10px}.kicker{font-size:11px}h1{letter-spacing:-.9px}table{font-size:13px}th,td{padding:9px 6px}.scroller{scrollbar-width:thin}.grid{margin-top:15px}footer{letter-spacing:0}input{width:100%}}
+@media print{*{print-color-adjust:exact}details{break-inside:avoid}.scroller{overflow:visible}}
+</style>
+<main>
+<header><b><svg width="34" height="28" viewBox="0 0 40 32" aria-hidden="true"><circle cx="19" cy="16" r="11" stroke="var(--a)" fill="none" stroke-width="1.8"/><ellipse cx="19" cy="16" rx="19" ry="5" transform="rotate(-32 19 16)" stroke="var(--a)" fill="none"/><circle cx="33" cy="5" r="3" fill="#ffcb8a"/></svg>Sreenath Suman</b><small>Independent research &nbsp; / &nbsp; 03   /   03</small></header>
+<div class="intro"><div class="kicker">Supply chain &nbsp; / &nbsp; Six products &nbsp; / &nbsp; 112 test days</div><h1>Demand forecasts and inventory cost</h1><p>Does a better forecast reduce the cost of keeping shelves stocked? Compare three methods using identical ordering rules and simulated demand.</p><nav class="control" id="tabs" aria-label="Forecast method"></nav></div>
+<div id="metrics" class="metrics" aria-live="polite"></div>
+<div id="result"></div>
+<details><summary>Method, assumptions and limits</summary><p>Each daily forecast uses only prior observations. Compare a trailing 28 day mean, the same weekday last week, and weekday averages estimated by ordinary least squares on up to 84 days. The chart adds daily forecasts to weeks after scoring. It is not a prediction made a week in advance.</p><p>WAPE divides total absolute error by total demand. MAE and RMSE are daily errors in units per product. Days 57 to 168 select the most accurate method meeting 97% overall fill. Days 169 to 280 test it once. Tables other than the demand chart always cover all products.</p><p>Buffer fixed at 3 times the original variability allowance. Cost includes ordering, holding and missed margin, not purchase costs. Extra supplier delays add two days on every fifth order date starting on day one. These are fictional conditions, not realised savings.</p></details>
+<footer><span>Analyst portfolio &nbsp; / &nbsp; Aotearoa New Zealand</span><span>Synthetic demand &nbsp; / &nbsp; NZD</span></footer>
+</main>
+<script>
+'use strict';
+const D=/*DATA*/;
+const el=id=>document.getElementById(id),fmt=(x,n=0)=>x.toLocaleString('en-NZ',{minimumFractionDigits:n,maximumFractionDigits:n}),cash=x=>'$'+fmt(x),pct=(x,n=1)=>fmt(100*x,n)+'%',sum=(a,key)=>a.reduce((s,r)=>s+r[key],0),uniq=a=>[...new Set(a)];
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function table(headers,rows){return '<div class="scroller" tabindex="0"><table><thead><tr>'+headers.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.sel?'sel':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function metrics(m){el('metrics').innerHTML=m.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')}
+function tabs(items,initial,render){
+ el('tabs').innerHTML=items.map(t=>'<button>'+esc(t)+'</button>').join('');
+ function set(t){for(let b of el('tabs').children)b.setAttribute('aria-pressed',b.textContent===t);render(t)}
+ el('tabs').onclick=e=>{if(e.target.tagName==='BUTTON')set(e.target.textContent)};
+ set(initial)
+}
+let product='All products',method;
+const methods=['28 day mean','Last week','Weekday OLS'];
+function graph(){
+const a=D.weekly.filter(r=>r.method===method&&(product==='All products'||r.sku===product));
+const w=Array.from({length:16},(_,i)=>a.filter(r=>r.week===i+1));
+const series=['demand','estimate'].map(k=>w.map(r=>sum(r,k)));
+const lo=Math.max(0,Math.floor(Math.min(...series.flat())*.95/10)*10),hi=Math.ceil(Math.max(...series.flat())*1.04/10)*10;
+const x=i=>52+i*34.7,y=v=>225-(v-lo)/(hi-lo)*196;
+let g='<svg class="plot" role="img" aria-label="Weekly actual and forecast units" viewBox="0 0 600 264">';
+for(let j=0;j<=4;j++){const val=lo+j*(hi-lo)/4;g+='<path d="M52 '+y(val)+'h523" stroke="#283950"/><text x="42" y="'+(y(val)+5)+'" text-anchor="end" font-size="14">'+fmt(val)+'</text>'}
+series.forEach((s,j)=>{let c=j?'#f2c082':'#8ecbff';g+='<polyline points="'+s.map((v,i)=>x(i)+','+y(v)).join(' ')+'" stroke="'+c+'" fill="none" stroke-width="3"/>';
+s.forEach((v,i)=>{g+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="'+c+'"><title>Week '+(i+1)+': '+fmt(v,1)+' units</title></circle>';if(j===0&&(i%2===0||i===15))g+='<text x="'+x(i)+'" y="250" font-size="14" text-anchor="middle">'+(i+1)+'</text>'})});
+el('plot').innerHTML=g+'</svg>';
+el('weekly').innerHTML=table(['Test week','Actual','Forecast','Forecast less actual'],w.map((_,i)=>[i+1,fmt(series[0][i]),fmt(series[1][i],1),fmt(series[1][i]-series[0][i],1)]))
+}
+function draw(t){
+method=t;
+const get=(key,which=t)=>D[key].find(r=>r.method===which);
+const a=get('comparison'),d=get('supplier_delay');
+metrics([['Forecast error (WAPE)',pct(a.wape)],['Unit fill',pct(a.fill,2)],['Lost units',a.lost],['Policy cost',cash(a.cost)]]);
+function compare(key){return methods.map(k=>{const r=get(key,k),row=[k,fmt(r.mae,2),fmt(r.rmse,2),pct(r.wape),pct(r.fill,2),cash(r.cost)];row.sel=t===k;return row})}
+const price=(n)=>'$'+fmt(n,2),h=['Method','MAE','RMSE','WAPE','Fill','Cost'];
+el('result').innerHTML='<div class="grid"><section class="panel"><div class="flex"><h2>Weekly demand</h2><select id="product" aria-label="Product">'+['All products',...uniq(D.summary.map(r=>r.sku))].map(k=>'<option '+(k===product?'selected':'')+'>'+k+'</option>').join('')+'</select></div><p><span style="color:#8ecbff">Actual</span> &nbsp; <span class="gold">'+t+'</span> &nbsp; / &nbsp; Units by test week</p><div id="plot"></div><details><summary>Weekly quantities</summary><div id="weekly"></div></details></section>'+
+'<section class="panel"><h2>What the stock policy costs</h2><p>All products, same safety buffer</p>'+table(['Cost component','Standard','Supplier delay'],[['Ordering','ordering'],['Holding','holding'],['Missed margin','lost_margin'],['Total','cost']].map(([k,v])=>[k,price(a[v]),price(d[v])]).concat([['Unit fill',pct(a.fill,2),pct(d.fill,2)],['Lost units',a.lost,d.lost]]))+
+'<div class="slice"><b class="key">'+price(d.cost-a.cost)+'</b> extra cost under delayed supply</div></section></div>'+
+'<div class="insight"><strong>Decision</strong> &nbsp; Weekday OLS had the lowest forecast error. Repeating last week cost less under normal lead times, but cost the most when suppliers were late.</div>'+
+'<section class="panel"><h2>Final test across all products</h2>'+table([...h,'Delayed cost','Delayed fill'],compare('comparison').map(row=>{let z=get('supplier_delay',row[0]);row.push(cash(z.cost),pct(z.fill,2));return row}))+
+'<details><summary>Earlier validation period and model selection</summary>'+table(h,compare('validation'))+'<p>All three meet the 97% service floor. Weekday OLS had the lowest validation WAPE.</p></details></section>';
+el('product').onchange=e=>{product=e.target.value;graph()};graph()
+}
+tabs(methods,D.comparison.find(r=>r.selected).method,draw)
+</script></html>

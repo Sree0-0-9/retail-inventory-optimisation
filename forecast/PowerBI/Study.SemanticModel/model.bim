@@ -1,0 +1,179 @@
+{
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-NZ",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-NZ",
+    "tables": [
+      {
+        "name": "Study",
+        "columns": [
+          {
+            "name": "method",
+            "dataType": "string",
+            "sourceColumn": "method",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "n",
+            "dataType": "double",
+            "sourceColumn": "n",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "units",
+            "dataType": "double",
+            "sourceColumn": "units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "absolute_error",
+            "dataType": "double",
+            "sourceColumn": "absolute_error",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "squared_error",
+            "dataType": "double",
+            "sourceColumn": "squared_error",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "net_error",
+            "dataType": "double",
+            "sourceColumn": "net_error",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "filled",
+            "dataType": "double",
+            "sourceColumn": "filled",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lost",
+            "dataType": "double",
+            "sourceColumn": "lost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "holding",
+            "dataType": "double",
+            "sourceColumn": "holding",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lost_margin",
+            "dataType": "double",
+            "sourceColumn": "lost_margin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ordering",
+            "dataType": "double",
+            "sourceColumn": "ordering",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mean_stock",
+            "dataType": "double",
+            "sourceColumn": "mean_stock",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mae",
+            "dataType": "double",
+            "sourceColumn": "mae",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rmse",
+            "dataType": "double",
+            "sourceColumn": "rmse",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "wape",
+            "dataType": "double",
+            "sourceColumn": "wape",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "bias",
+            "dataType": "double",
+            "sourceColumn": "bias",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fill",
+            "dataType": "double",
+            "sourceColumn": "fill",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cost",
+            "dataType": "double",
+            "sourceColumn": "cost",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Weighted error",
+            "expression": "IF(HASONEVALUE('Study'[method]), DIVIDE(SUM('Study'[absolute_error]), SUM('Study'[units])))",
+            "formatString": "0.00%;(0.00%);0.00%"
+          },
+          {
+            "name": "Cost NZD",
+            "expression": "IF(HASONEVALUE('Study'[method]), SUM('Study'[holding])+SUM('Study'[lost_margin])+SUM('Study'[ordering]))",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Lost units",
+            "expression": "IF(HASONEVALUE('Study'[method]), SUM('Study'[lost]))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Unit fill",
+            "expression": "IF(HASONEVALUE('Study'[method]), DIVIDE(SUM('Study'[filled]), SUM('Study'[units])))",
+            "formatString": "0.00%;(0.00%);0.00%"
+          },
+          {
+            "name": "Mean absolute error",
+            "expression": "IF(HASONEVALUE('Study'[method]), DIVIDE(SUM('Study'[absolute_error]),SUM('Study'[n])))",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Root mean squared error",
+            "expression": "IF(HASONEVALUE('Study'[method]), SQRT(DIVIDE(SUM('Study'[squared_error]), SUM('Study'[n]))))",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Study",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = Binary.Decompress(Binary.FromText(\"fVfBbtw4DL3nK/oBGkEURYo677VAge0CeyymidsNmmS6MxMU+/f7JNtjyW3jS6KxJfKRj4/U83T95/TgLt9e3Yt7fXm8Xtzx8+X09HqdPk3n8+nsLv++Hs/Tw7J6ma7Lf18en56mB/d0ulzdP6enh8eXr23x6fl4/vr44k7nh+lcf3yeji+fLtfT/Tf3fJzc+fkyuR/H75P7/Hi8tGPcPfbdRXv3cPzvXf3c/XG6Px0dUXTExVwqxRdN0SRTYseRsTYpWtiyuUPygeur+sG8IzgmzyFY1kyRXfDh9mA/9csUPQnl5fDkk3JRNdbsxDN+pxyK1jNgRKPFlJI74ETWwEzK7IbzWGJneofry5dpasBiTsFpNp/ltlNLMp844U/JRd2B2MftdczB4LyT4o0oqKWCFeXiY2edtXdGKgS5GfBBQ9SG1WUPFyUSDikAF1POBLtGFRyR8RxUvCpmiBlpLk6y+HAzPoD7cAR7KjQWi85y8GvKcD5+D+ILcVThoOSQwkhbSusWICxeBJ9ytJx3SRtxafSy5Tz7nHnmgzmq+yKSKCHGBgwGgyQEr6YwUMwwEnZJU+lMD7j+fLyfU5YsCf7R5BdYjW7FEnlCQiKIUQLYiByuH+i8CSQTH3WhxJ6OI7KcvAQr8wkVDIDA95lnDGYVK6YWuEELwKbNbABzUBi5SIk7bEad8QHbx9Px+0xHUkFyycu2L6GSvAXTzAnUdFH6U9uOUF0K6Td1xjzUmflY0sIJlBatTEzgZVQtxhSpZQzJyxHRq+SLSMka6+H0pJ3lAdVf0yweCXsRQUkDE1WwkxqmJh8ShnyhIByw4nDikCggng4Z/T0TU+9i8QkEmRPmqCpLkpyQzQYllQxB4VBBJtCz8jCGWmGlBInWCgOFk26m794fL9d3P6bp214UdVfommO/PtCQi00VM1tSlDGnMVtRbKeKGS4sURG/pKouMtRBOZdU1BoQSIFojXVVxZW6O1WMVjrTA6xRE7Plfp+JDCw6QCP6Y3NEkcDB7AsjhEg2VAq2tEvYqPc4D7W0FhiMrTRk5BkuZmh/wJHIl4GFGnNueo8ArZtqwpDnIMYgixq0aLXdIRsFEbEcgKCrjH7tmsgqiJVBC6xdF0sDDcnrrUeChmJLTyyVhlxBgPnclL4UBJVjU8fQac3oAHemO1Q7OeQ40BACUwY3DxJHEVjlkKFbleL2E668k0O9AYNdb7wRDM1aIOe1cGoVxczoSxEV3+RwmxhGZCiUzXiHbBRDVO3gB2RmOOVXWhh9iULSuuMOFQ3imdB8VdfqUg91XoQXHER/KkiPzjNHEriJNFZCdlSlfcw2yx2kUQl3lIkYZ0Yn06gA6JgkVQqpChqEkawqiPSGBz+ghWtjrHxCsuK2guLX4g9mGDEAjDAoEaYPqYt1gNNWW5qSoXln5Mq83ozf/Q1MVeU/vP/404wI2egdI8iZrk+uqenermoIasJWwcfh7XEjcS/yCWPErXeBySAcJht0k5YvQz9KqfUuglCGpQjHacM6yztYoxyKST8i1sLF1oB6xoPZt7LSeHmwpe5DT9MWemg0YozQY/lbbCjQhYlzX47Qhyb83MTRtOQcS6svYhhF/TSlV3TQHJXaq9Imx1CbJ9qB15vxAdyoiFkwo98eZ2wB+qs0P3XE694ugsgIqlibPknenhC5Z5/6fAuTq5wKjME5hybzoWSJSZuGiIBvuaHapUw7ywOqnSIGiHbnOOFE7nN0wJTjbftglUQG+IKhA4OQvj0hkl8yVOsFHaKE2eM6nXr0zyqXQm1ABBUF94aADlaJkoH5F9hy6WwP2HYDYrT+QpLgAVqLYurGU2pyei5uA2KxXCe6FuA3isz6yTf5jAPme1m9uBhhbkBwbR7p0cMw11KbFk1xJWnwRzUrneUB1SCLpey0AY3ZI3y2oCq7uaiOuVUUBc98D3pz7K0XC42buptumkD1PlYAM1glc+R6ZUl14gzetmvbrjGXzvTd/w==\", BinaryEncoding.Base64), Compression.Deflate),",
+                "    Rows = Csv.Document(Raw, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"method\", type text}, {\"sku\", type text}, {\"n\", type number}, {\"units\", type number}, {\"absolute_error\", type number}, {\"squared_error\", type number}, {\"net_error\", type number}, {\"filled\", type number}, {\"lost\", type number}, {\"holding\", type number}, {\"lost_margin\", type number}, {\"ordering\", type number}, {\"mean_stock\", type number}, {\"mae\", type number}, {\"rmse\", type number}, {\"wape\", type number}, {\"bias\", type number}, {\"fill\", type number}, {\"cost\", type number}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

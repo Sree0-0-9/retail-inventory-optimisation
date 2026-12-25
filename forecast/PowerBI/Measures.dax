@@ -1,0 +1,15 @@
+DEFINE
+    MEASURE 'Study'[Weighted error] = IF(HASONEVALUE('Study'[method]), DIVIDE(SUM('Study'[absolute_error]), SUM('Study'[units])))
+    MEASURE 'Study'[Cost NZD] = IF(HASONEVALUE('Study'[method]), SUM('Study'[holding])+SUM('Study'[lost_margin])+SUM('Study'[ordering]))
+    MEASURE 'Study'[Lost units] = IF(HASONEVALUE('Study'[method]), SUM('Study'[lost]))
+    MEASURE 'Study'[Unit fill] = IF(HASONEVALUE('Study'[method]), DIVIDE(SUM('Study'[filled]), SUM('Study'[units])))
+    MEASURE 'Study'[Mean absolute error] = IF(HASONEVALUE('Study'[method]), DIVIDE(SUM('Study'[absolute_error]),SUM('Study'[n])))
+    MEASURE 'Study'[Root mean squared error] = IF(HASONEVALUE('Study'[method]), SQRT(DIVIDE(SUM('Study'[squared_error]), SUM('Study'[n]))))
+EVALUATE
+SUMMARIZECOLUMNS('Study'[sku], 'Study'[method],
+    "Weighted error", [Weighted error],
+    "Cost NZD", [Cost NZD],
+    "Lost units", [Lost units],
+    "Unit fill", [Unit fill],
+    "Mean absolute error", [Mean absolute error],
+    "Root mean squared error", [Root mean squared error])
