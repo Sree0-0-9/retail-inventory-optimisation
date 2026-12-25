@@ -47,6 +47,8 @@ Result tables: [policy_selection](results/policy_selection.csv), [summary](resul
 
 ## Power BI
 
+[Open the standalone Power BI report](PowerBI/Inventory_Planning.pbix). The PBIX contains the refreshed synthetic snapshot and the revised Desktop layout. Rebuilding the source does not update this snapshot.
+
 Open PowerBI/Study.pbip with its Report and SemanticModel folders intact. Refresh the embedded summary and compare the table with [the SQL and Python output](results/summary.csv). [Measures.dax](PowerBI/Measures.dax) is a grouped query. Where alternative scenarios, stages or cohort ages repeat the same population, measures suppress misleading totals. For a live CSV connection set the text parameter SourcePath to the absolute path of summary.csv and use [the optional query](PowerBI/Refresh-from-CSV.pq).
 
-The Power BI report shows the core summary, not every diagnostic in the HTML. Project source only; rendering and DAX execution have not been verified in Power BI Desktop.
+The Power BI report shows the core summary, not every diagnostic in the HTML.
