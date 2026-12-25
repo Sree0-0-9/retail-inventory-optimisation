@@ -1,0 +1,11 @@
+DEFINE
+    MEASURE 'Study'[Lost units] = IF(HASONEVALUE('Study'[buffer]), SUM('Study'[missed_units]))
+    MEASURE 'Study'[Policy cost NZD] = IF(HASONEVALUE('Study'[buffer]), SUM('Study'[cost]))
+    MEASURE 'Study'[Holding cost NZD] = IF(HASONEVALUE('Study'[buffer]), SUM('Study'[holding]))
+    MEASURE 'Study'[Lost margin NZD] = IF(HASONEVALUE('Study'[buffer]), SUM('Study'[lost_margin]))
+EVALUATE
+SUMMARIZECOLUMNS('Study'[sku], 'Study'[buffer],
+    "Lost units", [Lost units],
+    "Policy cost NZD", [Policy cost NZD],
+    "Holding cost NZD", [Holding cost NZD],
+    "Lost margin NZD", [Lost margin NZD])

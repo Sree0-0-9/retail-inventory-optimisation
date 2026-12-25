@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>@@TITLE@@ | Sreenath Suman</title>
+<style>
+:root{--ink:#11273d;--navy:#091a30;--muted:#526476;--edge:#d2dce1;--a:#0c726a;--accent:#97edd9;--paper:#f3f6f6;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 "Segoe UI",Verdana,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1170px,92%);margin:auto}
+header{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 87% 105%,#193c57,transparent 58%),linear-gradient(118deg,#081827,#0e2040);color:#f2f8ff}
+header:before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(#a2d8fd80 .8px,transparent 1.2px) 0 0/89px 67px,radial-gradient(#f4cf9e77 .7px,transparent 1.2px) 0 0/37px 53px;mask-image:linear-gradient(90deg,transparent 15%,black)}
+.orbit{position:absolute;right:-120px;top:-130px;width:790px;z-index:-1;opacity:.59}
+nav,footer,.tools,.opts,.fact{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+nav,footer{justify-content:space-between;font-size:14px;padding:19px 0;border-bottom:1px solid #fff3}
+nav a{color:#d2f4ff;text-underline-offset:4px}
+.mark{display:inline-grid;vertical-align:middle;place-items:center;width:35px;height:35px;margin-right:9px;font:italic bold 19px Georgia;letter-spacing:-2px;padding-right:3px;color:var(--accent);border:1px solid #9dc9d479;border-radius:50%}
+.tag,small,.label{font:600 12px/1.4 var(--mono);letter-spacing:1.4px;text-transform:uppercase}
+.tag{color:var(--accent)}
+.intro{display:grid;grid-template-columns:1.6fr 1fr;gap:6%;padding:38px 0 42px;align-items:center}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(33px,3.6vw,54px)/1.04 Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin-top:12px}
+.insight{padding:2px 0 2px 23px;border-left:2px solid #d7ba85}
+.insight b{display:block;color:#ffdaa2;font:normal 26px/1.2 Georgia;margin-bottom:9px}
+.insight p{color:#e5ebf6;font-size:15px}
+.tools{margin:23px 0 19px;gap:15px}
+.opts{gap:6px}
+button,select{background:#fff;color:var(--ink);border:1px solid #bbcbd3;border-radius:6px;cursor:pointer;font:600 14px "Segoe UI",sans-serif;padding:9px 15px;min-height:40px}
+button:hover{border-color:var(--a);background:#e0f3ef}
+button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white}
+:focus-visible{outline:3px solid #e49647;outline-offset:3px}
+.metrics,.report,.notes{display:grid;gap:19px}
+.metrics{grid-template-columns:repeat(4,1fr);background:white;border:1px solid var(--edge);border-top:3px solid var(--a);padding:20px 0;gap:0}
+.metrics>div{padding:0 23px;border-left:1px solid var(--edge)}
+.metrics>div:first-child{border:none}
+.metrics span,.sub,footer,.muted{color:var(--muted)}
+.metrics span{display:block;font-weight:600;font-size:14px}
+.metrics strong{display:block;font:normal clamp(25px,2.25vw,34px) Georgia;margin-top:5px;letter-spacing:-.03em}
+.metrics .long{font-size:clamp(22px,1.88vw,30px)}
+.report{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);margin-top:19px}
+article,.metrics,details{border-radius:9px;background:white;box-shadow:0 2px 6px #07172f04}
+article,details{min-width:0;border:1px solid var(--edge);padding:25px}
+h2,summary{font-size:19px;line-height:1.35;letter-spacing:-.02em}
+h3{font-size:16px}
+small,.label{color:var(--a)}
+h2{margin:6px 0 20px}
+.scale{display:grid;gap:13px;margin-bottom:22px}
+.bar{display:grid;grid-template-columns:minmax(85px,25%) 1fr auto;align-items:center;gap:9px;font-size:14px}
+.bar span{text-align:right;min-width:66px;font-weight:600}
+.track{position:relative;background:linear-gradient(90deg,#d6e3e9 1px,transparent 1px) 0 0/25% 100%,#f2f6f8;height:17px}
+.fill{background:linear-gradient(90deg,#165377,var(--a));height:100%;position:absolute;transform-origin:left;animation:grow .42s ease both}
+.negative{background:#c36a43;transform-origin:right}
+.zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:#48647b}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.fill{animation:none}}
+.fact{font-size:15px;line-height:1.55;border-left:3px solid #73bbab;background:#eef7f5;padding:15px 17px}
+.scroll{overflow-x:auto;max-width:100%;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
+th,td{padding:10px 9px;border-bottom:1px solid #dde5e8;white-space:nowrap}
+th{background:#f2f6f8;font-size:13px}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+tbody tr:hover{background:#f3faf7}
+.sub{font-size:14px;margin-top:10px}
+#extra:not(:empty),details{margin-top:19px}
+.heat td{padding:7px;text-align:center;border:3px solid white}
+.heat th{text-align:center}
+summary{cursor:pointer;font-weight:600}
+.notes{grid-template-columns:1fr 1fr;margin:20px 0;padding:0;list-style:none}
+.notes li{font-size:15px}
+.notes small{display:block;margin-bottom:5px}
+footer{font-size:13px;margin:10px 0 24px}
+[hidden]{display:none!important}
+@media(max-width:930px){
+.intro,.report{grid-template-columns:1fr;gap:19px}.intro{padding:28px 0}.metrics>div{padding:0 12px}
+.insight{padding-left:16px}.metrics strong{font-size:25px}.metrics .long{font-size:19px}}
+@media(max-width:650px){
+body{font-size:15px}nav{padding:12px 0;gap:8px}nav .tag{font-size:10px}.mark{display:none}
+article,details{padding:17px}.notes{grid-template-columns:1fr}.label{width:100%}.metrics{grid-template-columns:1fr 1fr;row-gap:14px;padding:15px 0}
+.metrics>div:nth-child(3){border:none}.metrics strong{font-size:24px}.metrics .long{font-size:18px}.metrics span{font-size:13px}
+.tools{gap:9px}.bar{grid-template-columns:83px 1fr auto;font-size:13px;gap:5px}button{padding:8px 12px}
+.bar span{min-width:50px}.intro{padding:23px 0}.insight b{font-size:23px}.insight p,.fact{font-size:14px}h2{font-size:18px}
+}
+@media print{body{background:white}*{print-color-adjust:exact}button[aria-pressed=false],nav a{display:none}article,details{break-inside:avoid}.wrap{width:97%}.scroll{overflow:visible}th,td{font-size:11px;padding:5px}}
+</style></head>
+<body>
+<header>
+<svg class="orbit" viewBox="0 0 780 640" fill="none" aria-hidden="true"><g transform="rotate(-24 430 312)" stroke="#85c2dc" stroke-width=".8"><ellipse cx="410" cy="331" rx="372" ry="123" opacity=".35"/><ellipse cx="410" cy="331" rx="370" ry="158" opacity=".22"/><ellipse cx="410" cy="331" rx="326" ry="189" opacity=".32"/><circle cx="190" cy="487" r="3" fill="#a6efed"/><circle cx="662" cy="241" r="4" fill="#fcd699"/></g></svg>
+<div class="wrap"><nav><strong><i class="mark">SS</i> Sreenath Suman</strong><b class="tag">Synthetic data</b><a href="#method">Method &amp; limits</a></nav>
+<div class="intro"><div><div class="tag" id="case"></div><h1 id="question"></h1></div><div class="insight"><b id="headline"></b><p id="decision"></p></div></div></div></header>
+<main class="wrap">
+<div class="tools"><span class="label" id="filter"></span><div class="opts" role="group" aria-labelledby="filter" id="tabs"></div>
+<label hidden id="clients">Account &nbsp;<select id="account"></select></label></div>
+<noscript>Enable JavaScript to explore this analysis or read the project README for the main result.</noscript>
+<section id="panel" aria-label="Analysis results" aria-live="polite">
+<div class="metrics" id="metrics"></div>
+<div class="report">
+<article><small>01 &nbsp; / &nbsp; Comparison</small><h2 id="chart"></h2><div class="scale" id="bars"></div><p class="fact" id="finding"></p></article>
+<article><small>02 &nbsp; / &nbsp; Detail</small><h2 id="caption"></h2><div class="scroll" tabindex="0"><table aria-labelledby="caption" id="table"></table></div><p class="sub" id="note"></p></article>
+</div></section>
+<div id="extra"></div>
+<details id="method"><summary>Method &amp; limits</summary><ol class="notes" id="steps"></ol><p class="sub" id="stack"></p></details>
+<footer><span id="title"></span><span>Independent study &nbsp; / &nbsp; All amounts in NZD</span></footer></main>
+<script>
+'use strict';
+const D=@@DATA@@;
+const el=id=>document.getElementById(id), n=Number(D.number);
+const fmt=(x,dp=0)=>Number(x).toLocaleString('en-NZ',{maximumFractionDigits:dp,minimumFractionDigits:dp});
+const dollar=(x,dp=0)=>(x<0?'-':'')+'$'+fmt(Math.abs(x),dp);
+const table=(cols,rows)=>'<thead><tr>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+(typeof c==='number'?fmt(c):c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+el('case').textContent=D.number+' / '+D.title+'  /  '+D.lens;
+for(const id of ['question','headline','decision']) el(id).textContent=D[id];
+el('title').textContent=D.fullTitle;
+el('stack').textContent='Tools: '+D.tools+', Power BI and DAX. The interactive preview runs locally in your browser.';
+el('steps').innerHTML=D.method.map((s,i)=>'<li><small>0'+(i+1)+'</small>'+s+'</li>').join('');
+el('filter').textContent=['Review limit','Population','Safety buffer','Channel','View','Demand response'][n-1];
+document.querySelector('nav a').onclick=()=>{el('method').open=true};
+let index=0;
+function account(v){
+ const id=el('account').value;
+ const data=D.detail.filter(r=>r.sensitivity===v.label&&r.customer===id);
+ const [base,list,market,target]=data, gap=Number(target.gap);
+ el('question').textContent=id==='C15'?D.question:'Which quote makes sense for '+id+'?';
+ el('headline').textContent=v.cards[0][1]+' elasticity';
+ el('decision').textContent=id==='C15'?D.decision:'The current contribution is '+dollar(+base.contribution,2)+'. At the target price the model estimates '+dollar(+target.contribution,2)+'. Compare with list and market prices before making an offer.';
+ v.chart=id+' contribution under four renewal prices';
+ v.bars=data.map(r=>[r.scenario,+r.contribution,'$']);
+ v.cards[2][1]=dollar(+target.price,2);
+ v.cards[3][1]=fmt(target.units);
+ v.finding='At a 20% margin the required price is '+fmt(Math.abs(gap)*100,1)+'% '+(gap<0?'below':'above')+' the simulated market. Expected volume changes from '+fmt(base.units)+' to '+fmt(target.units)+' units. '+(target.in_range==='0'?'The target is outside the simulated price range.':id==='C15'?'Test consolidated freight before requoting.':'Check service costs before changing the quote.');
+ v.rows=data.map(r=>[r.scenario+(r.in_range==='0'?' *':''),dollar(+r.price,2),(r.gap>0?'+':'')+fmt(100*r.gap,1)+'%',fmt(r.units),dollar(+r.contribution)]);
+ if(data.some(r=>r.in_range==='0')) v.note='* Outside the simulated price range. '+v.note;
+}
+function show(i){
+ index=i;
+ const v=JSON.parse(JSON.stringify(D.views[i]));
+ if(n===6) account(v);
+ [...el('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j?'true':'false'));
+ el('metrics').innerHTML=v.cards.map(([k,x])=>'<div><span>'+k+'</span><strong class="'+(x.length>10?'long':'')+'">'+x+'</strong></div>').join('');
+ for(const k of ['finding','note','chart']) el(k).textContent=v[k];
+ const values=v.bars.map(b=>b[1]);
+ const lo=Math.min(0,...values),hi=Math.max(n===3||n===4||n===5&&i>0?100:0,...values);
+ const x=p=>100*(p-lo)/(hi-lo||1);
+ el('bars').innerHTML=v.bars.map(([label,value,unit])=>{
+   const str=unit==='$'?dollar(value,2):fmt(value,unit==='%'?2:0)+unit;
+   return '<div class="bar"><div>'+label+'</div><div class="track"><div class="fill '+(value<0?'negative':'')+'" style="left:'+x(Math.min(value,0))+'%;width:'+Math.abs(x(value)-x(0))+'%"></div>'+(lo<0?'<i class="zero" style="left:'+x(0)+'%"></i>':'')+'</div><span>'+str+'</span></div>';
+ }).join('');
+ el('caption').textContent=[v.label+' / 30 days',v.label+' / 24 hours',v.label+' / final 112 days',v.label+' / 30 days',v.label+' / Jan to Dec',el('account').value+' / '+v.label][n-1];
+ el('table').innerHTML=table(v.headers,v.rows);
+}
+D.views.forEach((v,i)=>{
+ const btn=document.createElement('button');
+ btn.textContent=v.label;
+ btn.setAttribute('aria-controls','panel');
+ btn.onclick=()=>show(i);
+ el('tabs').append(btn);
+});
+if(n===6){
+ el('clients').hidden=false;
+ for(const id of new Set(D.detail.map(r=>r.customer))) el('account').add(new Option(id,id));
+ el('account').value='C15';
+ el('account').onchange=()=>show(index);
+}
+
+function audit(name,body,note){
+ el('extra').innerHTML='<article><small>03 &nbsp; / &nbsp; Evidence</small><h2>'+name+'</h2><div class="scroll" tabindex="0"><table aria-label="'+name+'">'+body+'</table></div><p class="sub">'+note+'</p></article>';
+}
+const pct=x=>fmt(100*x,2)+'%';
+if(n===1){
+ const rows=D.detail.filter(r=>r.method==='Model').sort((a,b)=>a.slots-b.slots);
+ audit('How review capacity changes the result',table(['Daily limit','Monthly reviews','True alerts','False alerts','Recall','Net benefit'],rows.map(r=>[r.slots,r.reviewed,r.true_alerts,r.false_alerts,pct(r.recall),dollar(+r.net)])),'These are the final 30 days. The capacity choice was made on the preceding 30 days, before seeing these results.');
+}
+if(n===2){
+ const pp=x=>fmt(100*x,3)+' pp';
+ audit('Confidence intervals and release criteria',table(['Population','Order lift','95% lower','95% upper','Help upper bound','Below +1 pp?'],D.detail.map(r=>[r.scope,pp(r.lift),pp(r.lower),pp(r.upper),pp(r.help_upper),+r.help_upper<.01?'Yes':'No'])),'pp = percentage points. The full sample is the primary comparison. Crossing the support limit means uncertainty remains, not that harm was proved.');
+}
+if(n===3){
+ const rows=D.stress.map(r=>{
+   const z=r.buffer;
+   const sum=k=>D.detail.filter(r=>r.buffer===z).reduce((a,b)=>a+Number(b[k]),0);
+   return [z,pct(r.standard_fill),dollar(sum('holding')),dollar(sum('ordering')),dollar(sum('lost_margin')),dollar(sum('cost')),pct(r.delayed_fill),dollar(+r.delayed_cost)];
+ });
+ audit('What if supplier deliveries slip?',table(['Buffer','Filled','Holding','Ordering','Lost margin','Total','Delayed fill','Delayed cost'],rows),'The last two columns replay identical demand with a two day delay on every fifth order date. The other columns use normal lead times. The policy was selected on an earlier period.');
+}
+if(n===4){
+ audit('Queue audit / timed out handoffs',table(['Channel','Timeouts','Recovered','Still open','Delayed or open'],D.detail.map(r=>[r.channel,r.timeouts,r.resolved,+r.timeouts-r.resolved,r.aged_or_open])),'A delay is at least 15 minutes. A recovered handoff can still have been delayed. This diagnostic is separate from credit outcomes.');
+}
+if(n===5){
+ const months=[...new Set(D.detail.map(r=>r.month))];
+ let matrix='<thead><tr><th>First order</th>'+months.map(m=>'<th>'+m+'</th>').join('')+'</tr></thead><tbody class="heat">';
+ for(const cohort of new Set(D.detail.map(r=>r.cohort))){
+  matrix+='<tr><th scope="row">'+cohort+'</th>';
+  for(const m of months){
+   const r=D.detail.find(v=>v.cohort===cohort&&v.month===m);
+   matrix+=r?'<td title="'+r.active+' of '+r.starters+' buyers" style="background:hsl(175 47% '+(96-77*r.retention)+'%);color:'+(r.retention>.84?'white':'#0a2032')+'">'+fmt(100*r.retention)+'%</td>':'<td aria-label="Not yet observed"></td>';
+  }
+  matrix+='</tr>';
+ }
+ audit('Repeat purchases by first order month',matrix+'</tbody>','M00 is the first paid month. Darker cells mean a higher share returned. Blank cells have not had enough follow up. Point to a percentage for the exact counts.');
+}
+if(n===6){
+ const rows=D.weeks.slice(-13).map(r=>[r.week,...['own','competitor_a','competitor_b','competitor_c','benchmark'].map(k=>dollar(+r[k],2))]);
+ audit('Market evidence / last 13 weeks',table(['Week','Test price','Supplier A','Supplier B','Supplier C','Median quote'],rows),'The benchmark is the median of these 13 weekly medians. The test price belongs to the separate simulated market study, not any individual account. The elasticity model uses all 104 weeks.');
+}
+show(0);
+</script></body></html>

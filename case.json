@@ -1,0 +1,9 @@
+{
+  "number": "03",
+  "title": "Inventory planning",
+  "lens": "Retail operations",
+  "tool": "Simulation",
+  "prompt": "Which stock buffer balances cost and availability?",
+  "kind": "New study",
+  "author": "Sreenath Suman"
+}

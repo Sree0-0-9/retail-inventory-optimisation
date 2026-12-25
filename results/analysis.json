@@ -1,0 +1,1098 @@
+{
+  "number": "03",
+  "title": "Inventory planning",
+  "lens": "Retail operations",
+  "tool": "Simulation",
+  "prompt": "Which stock buffer balances cost and availability?",
+  "kind": "New study",
+  "author": "Sreenath Suman",
+  "headline": "3.0x safety buffer",
+  "question": "How much stock protects service at the lowest cost?",
+  "decision": "The two best policies were NZ$0.75 apart in validation. With supplier delays, 3.0x filled 98.2% of demand and 3.5x filled 98.9%. Check the cost before choosing.",
+  "method": [
+    "Generated 280 days of uncensored demand for six products. SQL uses the preceding 28 days for the forecast and population variance. Each morning receive orders, review inventory including open orders, then fulfil demand.",
+    "Target units = mean daily demand times (lead days + 1) plus the buffer multiplier times daily standard deviation times the square root of (lead days + 1). Round orders up to six units. Unserved demand is lost.",
+    "Days 57 to 168 select one of ten multipliers. Days 169 to 280 compare it with zero buffer on identical demand. Both periods start after a separate 28 day inventory warm up. Annual holding rate 22%, NZ$3 per order, lost contribution 35% of unit cost.",
+    "Stress scenario: without warning, orders on every fifth calendar date (starting day 1) take two extra days, including during warm up. Demand and forecast rules do not change. This is a scenario, not an estimate of actual delays. No expiry or capacity limits."
+  ],
+  "views": [
+    {
+      "label": "3.0x",
+      "chart": "Demand filled by product",
+      "bars": [
+        [
+          "Cocoa",
+          100.0,
+          "%"
+        ],
+        [
+          "Coffee",
+          98.83,
+          "%"
+        ],
+        [
+          "Oats",
+          100.0,
+          "%"
+        ],
+        [
+          "Rice",
+          100.0,
+          "%"
+        ],
+        [
+          "Soap",
+          100.0,
+          "%"
+        ],
+        [
+          "Tea",
+          99.91,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Unit fill",
+          "99.81%"
+        ],
+        [
+          "Missed units",
+          "36"
+        ],
+        [
+          "Policy cost",
+          "$2,391"
+        ],
+        [
+          "Cost vs zero (NZD)",
+          "-4,367"
+        ]
+      ],
+      "finding": "The 3.0x buffer meets the 97% overall fill target in the final 112 days. Compare missed margin with carrying and order costs. Check Coffee first for availability.",
+      "headers": [
+        "Product",
+        "Demand",
+        "Lost units",
+        "Avg stock",
+        "Policy cost"
+      ],
+      "rows": [
+        [
+          "Cocoa",
+          1398,
+          0,
+          "42.2",
+          "$352"
+        ],
+        [
+          "Coffee",
+          2740,
+          32,
+          "55.4",
+          "$575"
+        ],
+        [
+          "Oats",
+          3582,
+          0,
+          "62.5",
+          "$366"
+        ],
+        [
+          "Rice",
+          4845,
+          0,
+          "74.5",
+          "$381"
+        ],
+        [
+          "Soap",
+          2165,
+          0,
+          "48.3",
+          "$346"
+        ],
+        [
+          "Tea",
+          4223,
+          4,
+          "64.2",
+          "$370"
+        ]
+      ],
+      "note": "The cost includes lost margin, ordering and holding. It excludes the normal purchase cost of units sold."
+    },
+    {
+      "label": "0.0x",
+      "chart": "Demand filled by product",
+      "bars": [
+        [
+          "Cocoa",
+          91.85,
+          "%"
+        ],
+        [
+          "Coffee",
+          92.26,
+          "%"
+        ],
+        [
+          "Oats",
+          91.96,
+          "%"
+        ],
+        [
+          "Rice",
+          90.4,
+          "%"
+        ],
+        [
+          "Soap",
+          93.26,
+          "%"
+        ],
+        [
+          "Tea",
+          91.78,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Unit fill",
+          "91.71%"
+        ],
+        [
+          "Missed units",
+          "1,572"
+        ],
+        [
+          "Policy cost",
+          "$6,757"
+        ],
+        [
+          "Cost vs zero (NZD)",
+          "+0"
+        ]
+      ],
+      "finding": "The 0.0x buffer misses the 97% overall fill target in the final 112 days. Compare missed margin with carrying and order costs. Check Rice first for availability.",
+      "headers": [
+        "Product",
+        "Demand",
+        "Lost units",
+        "Avg stock",
+        "Policy cost"
+      ],
+      "rows": [
+        [
+          "Cocoa",
+          1398,
+          114,
+          "11.0",
+          "$753"
+        ],
+        [
+          "Coffee",
+          2740,
+          212,
+          "12.3",
+          "$1,537"
+        ],
+        [
+          "Oats",
+          3582,
+          288,
+          "15.1",
+          "$1,049"
+        ],
+        [
+          "Rice",
+          4845,
+          465,
+          "16.7",
+          "$1,811"
+        ],
+        [
+          "Soap",
+          2165,
+          146,
+          "12.4",
+          "$538"
+        ],
+        [
+          "Tea",
+          4223,
+          347,
+          "13.6",
+          "$1,070"
+        ]
+      ],
+      "note": "The cost includes lost margin, ordering and holding. It excludes the normal purchase cost of units sold."
+    },
+    {
+      "label": "0.5x",
+      "chart": "Demand filled by product",
+      "bars": [
+        [
+          "Cocoa",
+          95.14,
+          "%"
+        ],
+        [
+          "Coffee",
+          95.55,
+          "%"
+        ],
+        [
+          "Oats",
+          94.81,
+          "%"
+        ],
+        [
+          "Rice",
+          94.49,
+          "%"
+        ],
+        [
+          "Soap",
+          95.75,
+          "%"
+        ],
+        [
+          "Tea",
+          94.39,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Unit fill",
+          "94.87%"
+        ],
+        [
+          "Missed units",
+          "972"
+        ],
+        [
+          "Policy cost",
+          "$4,927"
+        ],
+        [
+          "Cost vs zero (NZD)",
+          "-1,831"
+        ]
+      ],
+      "finding": "The 0.5x buffer misses the 97% overall fill target in the final 112 days. Compare missed margin with carrying and order costs. Check Tea first for availability.",
+      "headers": [
+        "Product",
+        "Demand",
+        "Lost units",
+        "Avg stock",
+        "Policy cost"
+      ],
+      "rows": [
+        [
+          "Cocoa",
+          1398,
+          68,
+          "14.9",
+          "$591"
+        ],
+        [
+          "Coffee",
+          2740,
+          122,
+          "17.6",
+          "$1,038"
+        ],
+        [
+          "Oats",
+          3582,
+          186,
+          "21.1",
+          "$802"
+        ],
+        [
+          "Rice",
+          4845,
+          267,
+          "21.9",
+          "$1,190"
+        ],
+        [
+          "Soap",
+          2165,
+          92,
+          "16.8",
+          "$463"
+        ],
+        [
+          "Tea",
+          4223,
+          237,
+          "20.8",
+          "$842"
+        ]
+      ],
+      "note": "The cost includes lost margin, ordering and holding. It excludes the normal purchase cost of units sold."
+    },
+    {
+      "label": "1.0x",
+      "chart": "Demand filled by product",
+      "bars": [
+        [
+          "Cocoa",
+          97.07,
+          "%"
+        ],
+        [
+          "Coffee",
+          97.3,
+          "%"
+        ],
+        [
+          "Oats",
+          96.73,
+          "%"
+        ],
+        [
+          "Rice",
+          97.07,
+          "%"
+        ],
+        [
+          "Soap",
+          98.24,
+          "%"
+        ],
+        [
+          "Tea",
+          96.23,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Unit fill",
+          "96.99%"
+        ],
+        [
+          "Missed units",
+          "571"
+        ],
+        [
+          "Policy cost",
+          "$3,780"
+        ],
+        [
+          "Cost vs zero (NZD)",
+          "-2,978"
+        ]
+      ],
+      "finding": "The 1.0x buffer misses the 97% overall fill target in the final 112 days. Compare missed margin with carrying and order costs. Check Tea first for availability.",
+      "headers": [
+        "Product",
+        "Demand",
+        "Lost units",
+        "Avg stock",
+        "Policy cost"
+      ],
+      "rows": [
+        [
+          "Cocoa",
+          1398,
+          41,
+          "19.2",
+          "$493"
+        ],
+        [
+          "Coffee",
+          2740,
+          74,
+          "23.1",
+          "$775"
+        ],
+        [
+          "Oats",
+          3582,
+          117,
+          "28.3",
+          "$636"
+        ],
+        [
+          "Rice",
+          4845,
+          142,
+          "29.9",
+          "$801"
+        ],
+        [
+          "Soap",
+          2165,
+          38,
+          "21.8",
+          "$392"
+        ],
+        [
+          "Tea",
+          4223,
+          159,
+          "28.6",
+          "$681"
+        ]
+      ],
+      "note": "The cost includes lost margin, ordering and holding. It excludes the normal purchase cost of units sold."
+    },
+    {
+      "label": "1.5x",
+      "chart": "Demand filled by product",
+      "bars": [
+        [
+          "Cocoa",
+          98.78,
+          "%"
+        ],
+        [
+          "Coffee",
+          97.96,
+          "%"
+        ],
+        [
+          "Oats",
+          97.96,
+          "%"
+        ],
+        [
+          "Rice",
+          98.56,
+          "%"
+        ],
+        [
+          "Soap",
+          99.26,
+          "%"
+        ],
+        [
+          "Tea",
+          97.58,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Unit fill",
+          "98.24%"
+        ],
+        [
+          "Missed units",
+          "334"
+        ],
+        [
+          "Policy cost",
+          "$3,125"
+        ],
+        [
+          "Cost vs zero (NZD)",
+          "-3,632"
+        ]
+      ],
+      "finding": "The 1.5x buffer meets the 97% overall fill target in the final 112 days. Compare missed margin with carrying and order costs. Check Tea first for availability.",
+      "headers": [
+        "Product",
+        "Demand",
+        "Lost units",
+        "Avg stock",
+        "Policy cost"
+      ],
+      "rows": [
+        [
+          "Cocoa",
+          1398,
+          17,
+          "24.4",
+          "$405"
+        ],
+        [
+          "Coffee",
+          2740,
+          56,
+          "30.8",
+          "$683"
+        ],
+        [
+          "Oats",
+          3582,
+          73,
+          "36.6",
+          "$532"
+        ],
+        [
+          "Rice",
+          4845,
+          70,
+          "39.8",
+          "$581"
+        ],
+        [
+          "Soap",
+          2165,
+          16,
+          "27.5",
+          "$360"
+        ],
+        [
+          "Tea",
+          4223,
+          102,
+          "36.9",
+          "$565"
+        ]
+      ],
+      "note": "The cost includes lost margin, ordering and holding. It excludes the normal purchase cost of units sold."
+    },
+    {
+      "label": "2.0x",
+      "chart": "Demand filled by product",
+      "bars": [
+        [
+          "Cocoa",
+          99.57,
+          "%"
+        ],
+        [
+          "Coffee",
+          98.39,
+          "%"
+        ],
+        [
+          "Oats",
+          98.91,
+          "%"
+        ],
+        [
+          "Rice",
+          99.3,
+          "%"
+        ],
+        [
+          "Soap",
+          99.91,
+          "%"
+        ],
+        [
+          "Tea",
+          98.51,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Unit fill",
+          "99.01%"
+        ],
+        [
+          "Missed units",
+          "188"
+        ],
+        [
+          "Policy cost",
+          "$2,753"
+        ],
+        [
+          "Cost vs zero (NZD)",
+          "-4,004"
+        ]
+      ],
+      "finding": "The 2.0x buffer meets the 97% overall fill target in the final 112 days. Compare missed margin with carrying and order costs. Check Coffee first for availability.",
+      "headers": [
+        "Product",
+        "Demand",
+        "Lost units",
+        "Avg stock",
+        "Policy cost"
+      ],
+      "rows": [
+        [
+          "Cocoa",
+          1398,
+          6,
+          "30.2",
+          "$367"
+        ],
+        [
+          "Coffee",
+          2740,
+          44,
+          "39.0",
+          "$625"
+        ],
+        [
+          "Oats",
+          3582,
+          39,
+          "44.7",
+          "$453"
+        ],
+        [
+          "Rice",
+          4845,
+          34,
+          "50.7",
+          "$474"
+        ],
+        [
+          "Soap",
+          2165,
+          2,
+          "34.1",
+          "$348"
+        ],
+        [
+          "Tea",
+          4223,
+          63,
+          "46.1",
+          "$487"
+        ]
+      ],
+      "note": "The cost includes lost margin, ordering and holding. It excludes the normal purchase cost of units sold."
+    },
+    {
+      "label": "2.5x",
+      "chart": "Demand filled by product",
+      "bars": [
+        [
+          "Cocoa",
+          99.57,
+          "%"
+        ],
+        [
+          "Coffee",
+          98.61,
+          "%"
+        ],
+        [
+          "Oats",
+          99.75,
+          "%"
+        ],
+        [
+          "Rice",
+          99.75,
+          "%"
+        ],
+        [
+          "Soap",
+          100.0,
+          "%"
+        ],
+        [
+          "Tea",
+          99.15,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Unit fill",
+          "99.47%"
+        ],
+        [
+          "Missed units",
+          "101"
+        ],
+        [
+          "Policy cost",
+          "$2,541"
+        ],
+        [
+          "Cost vs zero (NZD)",
+          "-4,216"
+        ]
+      ],
+      "finding": "The 2.5x buffer meets the 97% overall fill target in the final 112 days. Compare missed margin with carrying and order costs. Check Coffee first for availability.",
+      "headers": [
+        "Product",
+        "Demand",
+        "Lost units",
+        "Avg stock",
+        "Policy cost"
+      ],
+      "rows": [
+        [
+          "Cocoa",
+          1398,
+          6,
+          "36.2",
+          "$365"
+        ],
+        [
+          "Coffee",
+          2740,
+          38,
+          "47.4",
+          "$600"
+        ],
+        [
+          "Oats",
+          3582,
+          9,
+          "53.3",
+          "$383"
+        ],
+        [
+          "Rice",
+          4845,
+          12,
+          "62.5",
+          "$412"
+        ],
+        [
+          "Soap",
+          2165,
+          0,
+          "41.1",
+          "$347"
+        ],
+        [
+          "Tea",
+          4223,
+          36,
+          "54.6",
+          "$434"
+        ]
+      ],
+      "note": "The cost includes lost margin, ordering and holding. It excludes the normal purchase cost of units sold."
+    },
+    {
+      "label": "3.5x",
+      "chart": "Demand filled by product",
+      "bars": [
+        [
+          "Cocoa",
+          100.0,
+          "%"
+        ],
+        [
+          "Coffee",
+          99.2,
+          "%"
+        ],
+        [
+          "Oats",
+          100.0,
+          "%"
+        ],
+        [
+          "Rice",
+          100.0,
+          "%"
+        ],
+        [
+          "Soap",
+          100.0,
+          "%"
+        ],
+        [
+          "Tea",
+          100.0,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Unit fill",
+          "99.88%"
+        ],
+        [
+          "Missed units",
+          "22"
+        ],
+        [
+          "Policy cost",
+          "$2,358"
+        ],
+        [
+          "Cost vs zero (NZD)",
+          "-4,399"
+        ]
+      ],
+      "finding": "The 3.5x buffer meets the 97% overall fill target in the final 112 days. Compare missed margin with carrying and order costs. Check Coffee first for availability.",
+      "headers": [
+        "Product",
+        "Demand",
+        "Lost units",
+        "Avg stock",
+        "Policy cost"
+      ],
+      "rows": [
+        [
+          "Cocoa",
+          1398,
+          0,
+          "49.1",
+          "$357"
+        ],
+        [
+          "Coffee",
+          2740,
+          22,
+          "63.4",
+          "$528"
+        ],
+        [
+          "Oats",
+          3582,
+          0,
+          "72.3",
+          "$370"
+        ],
+        [
+          "Rice",
+          4845,
+          0,
+          "86.6",
+          "$389"
+        ],
+        [
+          "Soap",
+          2165,
+          0,
+          "55.6",
+          "$348"
+        ],
+        [
+          "Tea",
+          4223,
+          0,
+          "74.0",
+          "$366"
+        ]
+      ],
+      "note": "The cost includes lost margin, ordering and holding. It excludes the normal purchase cost of units sold."
+    },
+    {
+      "label": "4.0x",
+      "chart": "Demand filled by product",
+      "bars": [
+        [
+          "Cocoa",
+          100.0,
+          "%"
+        ],
+        [
+          "Coffee",
+          99.42,
+          "%"
+        ],
+        [
+          "Oats",
+          100.0,
+          "%"
+        ],
+        [
+          "Rice",
+          100.0,
+          "%"
+        ],
+        [
+          "Soap",
+          100.0,
+          "%"
+        ],
+        [
+          "Tea",
+          100.0,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Unit fill",
+          "99.92%"
+        ],
+        [
+          "Missed units",
+          "16"
+        ],
+        [
+          "Policy cost",
+          "$2,361"
+        ],
+        [
+          "Cost vs zero (NZD)",
+          "-4,396"
+        ]
+      ],
+      "finding": "The 4.0x buffer meets the 97% overall fill target in the final 112 days. Compare missed margin with carrying and order costs. Check Coffee first for availability.",
+      "headers": [
+        "Product",
+        "Demand",
+        "Lost units",
+        "Avg stock",
+        "Policy cost"
+      ],
+      "rows": [
+        [
+          "Cocoa",
+          1398,
+          0,
+          "55.3",
+          "$368"
+        ],
+        [
+          "Coffee",
+          2740,
+          16,
+          "71.3",
+          "$503"
+        ],
+        [
+          "Oats",
+          3582,
+          0,
+          "82.1",
+          "$375"
+        ],
+        [
+          "Rice",
+          4845,
+          0,
+          "98.4",
+          "$396"
+        ],
+        [
+          "Soap",
+          2165,
+          0,
+          "62.8",
+          "$350"
+        ],
+        [
+          "Tea",
+          4223,
+          0,
+          "84.2",
+          "$370"
+        ]
+      ],
+      "note": "The cost includes lost margin, ordering and holding. It excludes the normal purchase cost of units sold."
+    },
+    {
+      "label": "4.5x",
+      "chart": "Demand filled by product",
+      "bars": [
+        [
+          "Cocoa",
+          100.0,
+          "%"
+        ],
+        [
+          "Coffee",
+          99.85,
+          "%"
+        ],
+        [
+          "Oats",
+          100.0,
+          "%"
+        ],
+        [
+          "Rice",
+          100.0,
+          "%"
+        ],
+        [
+          "Soap",
+          100.0,
+          "%"
+        ],
+        [
+          "Tea",
+          100.0,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Unit fill",
+          "99.98%"
+        ],
+        [
+          "Missed units",
+          "4"
+        ],
+        [
+          "Policy cost",
+          "$2,320"
+        ],
+        [
+          "Cost vs zero (NZD)",
+          "-4,438"
+        ]
+      ],
+      "finding": "The 4.5x buffer meets the 97% overall fill target in the final 112 days. Compare missed margin with carrying and order costs. Check Coffee first for availability.",
+      "headers": [
+        "Product",
+        "Demand",
+        "Lost units",
+        "Avg stock",
+        "Policy cost"
+      ],
+      "rows": [
+        [
+          "Cocoa",
+          1398,
+          0,
+          "62.0",
+          "$373"
+        ],
+        [
+          "Coffee",
+          2740,
+          4,
+          "79.4",
+          "$441"
+        ],
+        [
+          "Oats",
+          3582,
+          0,
+          "91.2",
+          "$379"
+        ],
+        [
+          "Rice",
+          4845,
+          0,
+          "110.6",
+          "$403"
+        ],
+        [
+          "Soap",
+          2165,
+          0,
+          "70.2",
+          "$355"
+        ],
+        [
+          "Tea",
+          4223,
+          0,
+          "94.1",
+          "$368"
+        ]
+      ],
+      "note": "The cost includes lost margin, ordering and holding. It excludes the normal purchase cost of units sold."
+    }
+  ],
+  "axis": "sku",
+  "split": "buffer",
+  "metrics": [
+    "missed_units",
+    "cost",
+    "holding",
+    "lost_margin"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-NZ",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-NZ",
+    "tables": [
+      {
+        "name": "Study",
+        "columns": [
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "demand",
+            "dataType": "double",
+            "sourceColumn": "demand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "filled",
+            "dataType": "double",
+            "sourceColumn": "filled",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "missed_units",
+            "dataType": "double",
+            "sourceColumn": "missed_units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mean_stock",
+            "dataType": "double",
+            "sourceColumn": "mean_stock",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "holding",
+            "dataType": "double",
+            "sourceColumn": "holding",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lost_margin",
+            "dataType": "double",
+            "sourceColumn": "lost_margin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ordering",
+            "dataType": "double",
+            "sourceColumn": "ordering",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fill",
+            "dataType": "double",
+            "sourceColumn": "fill",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cost",
+            "dataType": "double",
+            "sourceColumn": "cost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "buffer",
+            "dataType": "string",
+            "sourceColumn": "buffer",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Lost units",
+            "expression": "IF(HASONEVALUE('Study'[buffer]), SUM('Study'[missed_units]))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Policy cost NZD",
+            "expression": "IF(HASONEVALUE('Study'[buffer]), SUM('Study'[cost]))",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Holding cost NZD",
+            "expression": "IF(HASONEVALUE('Study'[buffer]), SUM('Study'[holding]))",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          },
+          {
+            "name": "Lost margin NZD",
+            "expression": "IF(HASONEVALUE('Study'[buffer]), SUM('Study'[lost_margin]))",
+            "formatString": "\"$\"#,##0;(\"$\"#,##0);\"-\""
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Study",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = Binary.Decompress(Binary.FromText(\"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\", BinaryEncoding.Base64), Compression.Deflate),",
+                "    Rows = Csv.Document(Raw, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"sku\", type text}, {\"demand\", type number}, {\"filled\", type number}, {\"missed_units\", type number}, {\"mean_stock\", type number}, {\"holding\", type number}, {\"lost_margin\", type number}, {\"ordering\", type number}, {\"fill\", type number}, {\"cost\", type number}, {\"buffer\", type text}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
